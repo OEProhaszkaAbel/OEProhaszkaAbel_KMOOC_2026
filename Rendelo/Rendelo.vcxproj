@@ -139,14 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\files (1)\main.c" />
-    <ClCompile Include="..\..\files (1)\medical_center.c" />
-    <ClCompile Include="..\..\files (1)\patient.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="medical_center.c" />
+    <ClCompile Include="patient.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\files (1)\constants.h" />
-    <ClInclude Include="..\..\files (1)\medical_center.h" />
-    <ClInclude Include="..\..\files (1)\patient.h" />
+    <ClInclude Include="constants.h" />
+    <ClInclude Include="medical_center.h" />
+    <ClInclude Include="patient.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -15,24 +15,24 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\files (1)\medical_center.c">
+    <ClCompile Include="main.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\files (1)\patient.c">
+    <ClCompile Include="medical_center.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\files (1)\main.c">
+    <ClCompile Include="patient.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\files (1)\constants.h">
+    <ClInclude Include="patient.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\files (1)\medical_center.h">
+    <ClInclude Include="medical_center.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\files (1)\patient.h">
+    <ClInclude Include="constants.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,0 +1,88 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include "constants.h"
+#include "medical_center.h"
+
+void createMedicalCenter(int capacity, MedicalCenter* medicalCenter) {
+    medicalCenter->capacity = capacity;
+    medicalCenter->front = medicalCenter->rear = -1;
+    medicalCenter->patients = (Patient_t*)calloc(capacity, sizeof(Patient_t));
+    if (!medicalCenter->patients) {
+        printf(MEMORY_ALLOCATION_ERROR_MESSAGE);
+        exit(MEMORY_ALLOCATION_ERROR_CODE);
+    }
+}
+
+void destroyMedicalCenter(MedicalCenter* medicalCenter) {
+    free(medicalCenter->patients);
+    medicalCenter->patients = NULL;      // (a "medicalCenter = NULL" a hivonak nem hatott volna)
+    medicalCenter->front = medicalCenter->rear = -1;
+    medicalCenter->capacity = 0;
+}
+
+bool isFull(MedicalCenter medicalCenter) {
+    return (medicalCenter.front == 0 && medicalCenter.rear == medicalCenter.capacity - 1)
+        || (medicalCenter.rear == medicalCenter.front - 1);
+}
+
+bool isEmpty(MedicalCenter medicalCenter) {
+    return medicalCenter.front == -1;
+}
+
+void enqueue(MedicalCenter* medicalCenter, Patient_t newPatient) {
+    if (isFull(*medicalCenter)) {
+        printf(FULL_MESSAGE);
+        return;
+    }
+    if (isEmpty(*medicalCenter)) {
+        medicalCenter->front = 0;
+    }
+    medicalCenter->rear = (medicalCenter->rear + 1) % medicalCenter->capacity;
+    medicalCenter->patients[medicalCenter->rear] = newPatient;
+}
+
+Patient_t dequeue(MedicalCenter* medicalCenter) {
+    if (isEmpty(*medicalCenter)) {
+        Patient_t empty = { "", "",{ 0, 0, 0 }, INFLUENZA };
+        printf(EMPTY_MESSAGE);
+        return empty;
+    }
+    Patient_t save = medicalCenter->patients[medicalCenter->front];
+    if (medicalCenter->front == medicalCenter->rear) {
+        medicalCenter->front = medicalCenter->rear = -1;
+    }
+    else {
+        medicalCenter->front = (medicalCenter->front + 1) % medicalCenter->capacity;
+    }
+    return save;
+}
+
+void display(MedicalCenter medicalCenter) {
+    if (isEmpty(medicalCenter)) {
+        printf(EMPTY_MESSAGE);
+        return;
+    }
+    printf("The patients are:\n");
+    int i = medicalCenter.front;
+    while (1) {
+        printPatient(medicalCenter.patients[i]);
+        if (i == medicalCenter.rear) break;
+        i = (i + 1) % medicalCenter.capacity;
+    }
+    printf("\n");
+}
+
+int findPatient(MedicalCenter medicalCenter, char* cnp) {
+    if (isEmpty(medicalCenter)) {
+        printf(EMPTY_MESSAGE);
+        return -1;
+    }
+    int i = medicalCenter.front;
+    while (1) {
+        if (strcmp(medicalCenter.patients[i].CNP, cnp) == 0) return i;
+        if (i == medicalCenter.rear) break;
+        i = (i + 1) % medicalCenter.capacity;
+    }
+    return -1;
+}
